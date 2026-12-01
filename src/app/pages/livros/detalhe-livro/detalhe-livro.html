@@ -32,10 +32,18 @@
               }
 
               @if (estadoEmprestimo() === 'fechado') {
-                @if (temExemplarDisponivel()) {
-                  <button class="btn-primario" (click)="abrirFormEmprestimo()">Emprestar</button>
-                } @else {
-                  <p class="sem-exemplar">Nenhum exemplar disponível para empréstimo.</p>
+                <div class="acoes-detalhe">
+                  @if (temExemplarDisponivel()) {
+                    <button type="button" class="btn-primario" (click)="abrirFormEmprestimo()">Emprestar</button>
+                  } @else {
+                    <p class="sem-exemplar">Nenhum exemplar disponível para empréstimo.</p>
+                  }
+                  <button type="button" class="btn-remover" (click)="confirmarRemocao()" [disabled]="removendo()">
+                    {{ removendo() ? 'Removendo...' : 'Excluir Livro' }}
+                  </button>
+                </div>
+                @if (erroRemocao()) {
+                  <p class="erro-remocao">{{ erroRemocao() }}</p>
                 }
               }
 

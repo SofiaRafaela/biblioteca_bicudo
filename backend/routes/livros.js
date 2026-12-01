@@ -79,15 +79,41 @@ router.put('/:id', async (req, res) => {
   }
 });
 
-// DELETE /api/livros/:id — remove um livro (e seus exemplares, por CASCADE)
+// DELETE /api/livros/:id — remove um livro (e seus exemplares)
 router.delete('/:id', async (req, res) => {
   try {
-    const [result] = await pool.query('DELETE FROM livros WHERE id = ?', [req.params.id]);
+    const livroId = req.params.id;
+
+    // 1. Verificar se há empréstimos ativos para este livro
+    const [ativos] = await pool.query(
+      `SELECT emp.id FROM emprestimos emp
+       JOIN exemplares ex ON ex.id = emp.exemplar_id
+       WHERE ex.livro_id = ? AND emp.status != 'devolvido'`,
+      [livroId]
+    );
+
+    if (ativos.length > 0) {
+      return res.status(400).json({
+        erro: 'Não é possível remover o livro pois há exemplar(es) emprestado(s) no momento. Conclua a devolução antes de excluir.'
+      });
+    }
+
+    // 2. Remove o histórico de empréstimos já devolvidos vinculados aos exemplares deste livro
+    await pool.query(
+      `DELETE emp FROM emprestimos emp
+       JOIN exemplares ex ON ex.id = emp.exemplar_id
+       WHERE ex.livro_id = ?`,
+      [livroId]
+    );
+
+    // 3. Deleta o livro (os exemplares são excluídos pelo CASCADE da chave estrangeira)
+    const [result] = await pool.query('DELETE FROM livros WHERE id = ?', [livroId]);
     if (result.affectedRows === 0) return res.status(404).json({ erro: 'Livro não encontrado' });
+
     res.json({ mensagem: 'Livro removido com sucesso' });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ erro: 'Erro ao remover livro' });
+    res.status(500).json({ erro: 'Erro ao remover livro: ' + (err.sqlMessage || err.message) });
   }
 });
 

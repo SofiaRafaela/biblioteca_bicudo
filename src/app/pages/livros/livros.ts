@@ -111,4 +111,19 @@ export class LivrosComponent {
     this.livroSelecionado.set(null);
     this.statusFiltro.set('emprestado');
   }
+
+  removerLivro(livro: Livro): void {
+    const confirmou = window.confirm(`Tem certeza de que deseja remover o livro "${livro.title}" do acervo?`);
+    if (!confirmou) return;
+
+    this.biblioteca.removerLivroApi(livro.id).subscribe({
+      error: (err) => {
+        alert(err.error?.erro || 'Erro ao remover o livro.');
+      }
+    });
+  }
+
+  aoRemoverLivro(): void {
+    this.livroSelecionado.set(null);
+  }
 }

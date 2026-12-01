@@ -121,3 +121,26 @@ td { vertical-align: middle; }
   color: var(--soft);
   letter-spacing: 0.04em;
 }
+
+.col-acoes {
+  width: 60px;
+  text-align: center;
+}
+
+.btn-icone-remover {
+  background: transparent;
+  border: none;
+  color: #c98a7d;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+
+  &:hover {
+    color: #e07a5f;
+    background: rgba(224, 122, 95, 0.15);
+  }
+}

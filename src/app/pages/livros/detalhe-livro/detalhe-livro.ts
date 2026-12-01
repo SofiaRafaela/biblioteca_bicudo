@@ -18,6 +18,7 @@ export class DetalheLivroComponent {
   @Input({ required: true }) livro!: Livro;
   @Output() fechar = new EventEmitter<void>();
   @Output() emprestado = new EventEmitter<void>();
+  @Output() removido = new EventEmitter<void>();
 
   series = SERIES;
 
@@ -28,6 +29,8 @@ export class DetalheLivroComponent {
   serieNovoUsuario = signal('');
   contatoNovoUsuario = signal('');
   erroEmprestimo = signal('');
+  removendo = signal(false);
+  erroRemocao = signal('');
 
   temExemplarDisponivel = computed(() =>
     this.biblioteca.exemplaresDisponiveisDoLivro(this.livro.id).length > 0
@@ -35,6 +38,25 @@ export class DetalheLivroComponent {
 
   fecharModal(): void {
     this.fechar.emit();
+  }
+
+  confirmarRemocao(): void {
+    const confirmou = window.confirm(`Tem certeza de que deseja remover o livro "${this.livro.title}" do acervo? Esta ação não pode ser desfeita.`);
+    if (!confirmou) return;
+
+    this.removendo.set(true);
+    this.erroRemocao.set('');
+
+    this.biblioteca.removerLivroApi(this.livro.id).subscribe({
+      next: () => {
+        this.removendo.set(false);
+        this.removido.emit();
+      },
+      error: (err) => {
+        this.removendo.set(false);
+        this.erroRemocao.set(err.error?.erro || 'Erro ao remover livro.');
+      }
+    });
   }
 
   abrirFormEmprestimo(): void {

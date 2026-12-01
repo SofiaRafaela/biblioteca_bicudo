@@ -378,6 +378,16 @@ export class BibliotecaService {
 
   // --- Listagem e devolução de empréstimos (via backend) ---
 
+  removerLivroApi(id: string): Observable<{ mensagem: string }> {
+    return this.http.delete<{ mensagem: string }>(`${this.apiUrl}/livros/${id}`).pipe(
+      map((resp) => {
+        this.livros.update(list => list.filter(l => l.id !== id));
+        this.exemplares.update(list => list.filter(x => x.bookId !== id));
+        return resp;
+      })
+    );
+  }
+
   listarEmprestimosApi(): Observable<EmprestimoListaApi[]> {
     return this.http.get<EmprestimoListaApi[]>(`${this.apiUrl}/emprestimos`);
   }
