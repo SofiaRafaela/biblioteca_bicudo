@@ -1,0 +1,47 @@
+.topbar {
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+.topbar h2 { color: var(--green); font-size: 24px; margin: 0; }
+.sub { font: 11px var(--mono); color: var(--soft); margin-top: 5px; }
+
+.toast {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.toast.error {
+  background: rgba(179, 65, 47, 0.1);
+  border: 1px solid #b3412f;
+  color: #8c2f1f;
+}
+
+.carregando { color: var(--soft); font-size: 13px; }
+
+// Permite rolar a tabela de lado em telas estreitas
+.table-wrap { overflow-x: auto; }
+
+tbody tr:nth-child(even) {
+  background: rgba(120, 90, 40, 0.06);
+}
+
+td { vertical-align: middle; }
+.data, .ra { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+
+// --- Carimbo do tipo de movimentação ---
+.stamp {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.35);
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+.stamp-retirada { color: #a8741f; }
+.stamp-devolucao { color: #2f7a4d; background: rgba(47, 122, 77, 0.1); }
