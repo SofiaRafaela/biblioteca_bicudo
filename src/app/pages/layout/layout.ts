@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-layout',
@@ -9,6 +10,9 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   styleUrl: './layout.scss',
 })
 export class LayoutComponent {
+  private auth = inject(AuthService);
+  private router = inject(Router);
+
   sidebarOpen = false;
 
   toggleSidebar() {
@@ -17,5 +21,11 @@ export class LayoutComponent {
 
   closeSidebar() {
     this.sidebarOpen = false;
+  }
+
+  sair() {
+    this.auth.logout();
+    this.closeSidebar();
+    this.router.navigate(['/']);
   }
 }

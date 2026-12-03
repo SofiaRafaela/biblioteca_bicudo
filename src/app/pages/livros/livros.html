@@ -43,7 +43,7 @@
     <tbody>
       @for (livro of livrosFiltrados(); track livro.id) {
         <tr class="linha-livro" (click)="abrirDetalhe(livro)">
-          <td class="codigo">#{{ livro.id }}</td>
+          <td class="codigo">#{{ $index + 1 }}</td>
           <td>
             <div class="livro-cel">
               @if (livro.image) {
